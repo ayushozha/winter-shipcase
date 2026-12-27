@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#F3F3EE">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+  <title>Shipcase — Review entry packages</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M3 16v4h18v-4"/></symbol>
+<symbol id="add" viewBox="0 0 24 24"><path d="M3 6h6l2-2h5l2 2h3v14H3zM8 13h8m-4-4v8"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M4 10h16v11H4zM12 14v3"/></symbol>
+<symbol id="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M16 16l5 5"/></symbol>
+<symbol id="edit-icon" viewBox="0 0 24 24"><path d="M4 20l1-5L17 3l4 4L9 19zm10-14 4 4"/></symbol>
+</svg>
+<header><div class="frame nav">
+ <div class="brand"><img src="assets/mark.svg" alt="">Shipcase</div>
+ <div class="local"><svg><use href="#lock"/></svg>Local review</div>
+ <button class="link" id="help">Format guide</button>
+ <button id="load"><svg><use href="#add"/></svg>Open files</button>
+</div></header>
+<main class="frame">
+ <section class="intro">
+  <div><p class="mono" id="origin">Example batch</p><h1>Entry check</h1><p class="hint">Check for missing items, repeated links and receipt records.</p></div>
+  <div class="commands"><button id="addrow">+ Add project</button><button id="export" class="strong"><svg><use href="#down"/></svg>Export review</button></div>
+ </section>
+ <div id="stats" role="group" aria-label="Filter projects"></div>
+ <div id="drop">
+  <section id="list" aria-label="Projects">
+   <label class="find"><svg><use href="#glass"/></svg><input type="search" id="query" aria-label="Find a project or event" placeholder="Find a project or event"><span id="number"></span></label>
+   <div id="rows"></div>
+   <p id="empty" hidden>No entries match. <button class="link" id="clear">Clear filters</button></p>
+  </section>
+  <section id="inspector" aria-label="Selected project" tabindex="-1">
+    <div id="paper">
+      <div class="flare"></div>
+      <div class="summary">
+       <p class="mono" id="locator"></p>
+       <div class="line">
+         <h2 id="project"></h2><button id="edit"><svg><use href="#edit-icon"/></svg>Edit</button>
+       </div>
+       <p id="event"></p>
+      </div>
+      <div id="issues"></div>
+      <ul id="checks"></ul>
+      <div class="stamp"><div><p id="count"></p><span id="prefix" class="mono"></span></div><span id="barcode" aria-hidden="true"></span></div>
+    </div>
+  </section>
+ </div>
+ <footer>
+  <div><p>Checks supplied links and file names only. Open the organizer’s page to verify an entry.</p>
+   <p id="memory">Changes stay in this tab until you save. Files stay on this device.</p></div>
+  <div><button id="save">Save roster</button><button id="reset" class="link">Load example</button></div>
+ </footer>
+ <div class="sr" role="status" id="announce"></div>
+</main>
+<dialog id="files" aria-labelledby="files-title">
+ <div class="line"><h2 id="files-title">Open a batch</h2><button data-close aria-label="Close">×</button></div>
+ <p>Choose a roster CSV, a folder of supporting files, or both. A new roster replaces the current rows. Choose a folder by itself to recheck the current roster.</p>
+ <div class="filebox" id="drag">
+  <svg><use href="#add"/></svg><strong>Drop a CSV or supporting files here</strong>
+  <span>Only the CSV contents and local file names and sizes are read.</span>
+  <div class="line"><button id="pick">Choose files</button><button id="folder">Choose folder</button></div>
+  <input type="file" multiple hidden id="uploads"><input type="file" multiple webkitdirectory hidden id="dir">
+ </div>
+ <p id="selection" role="status">No files selected</p>
+ <p role="alert" class="failure" id="warning"></p>
+ <div class="line"><button class="link" id="example">Get CSV template</button><button class="strong" id="scan" disabled>Review files</button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guide-title">
+ <div class="line"><h2 id="guide-title">Format guide</h2><button data-close aria-label="Close">×</button></div>
+ <h3>1. Start with a roster</h3>
+ <p>Use a UTF-8 comma-separated file with a header row and a <code>project</code> column. Recommended columns include <code>slug,event,event_URL,standalone,app,film,status,submission</code>. Use full web URLs. We also accept <code>repo</code> for the source, <code>demo</code> for the app and <code>video</code> for the film. Limits are 2,000 entries and 4 MB.</p>
+ <h3>2. Add files by prefix</h3>
+ <p>Use a folder of unpacked files. Set a unique slug for each project, such as <code>blue-hour</code>. You can also let the project name supply it. Prefix every file with the slug. Files of zero bytes are skipped.</p>
+ <ul>
+   <li>Entry text · blue-hour.md or blue-hour.txt</li>
+   <li>Cover · blue-hour.png, .jpg, .jpeg or .webp</li>
+   <li>Film · blue-hour.mp4, .webm or a URL</li>
+   <li>Proof · blue-hour-receipt.png, .jpg, .pdf or a URL</li>
+ </ul>
+ <p>Override the suggested names with <code>notes_file</code>, <code>cover_file</code> and <code>receipt_file</code>. Two files with the same name require review. Choose files individually if your folder contains several CSV files.</p>
+ <h3>3. Interpret the review</h3>
+ <p>Conflicts come first. We flag the same event URL, file prefix or repository appearing more than once. Two GitHub branches in the same repository count as one source. Branches on other hosts may need manual review.</p>
+ <p>Packed means all six materials are present. Receipt logged also requires a receipt reference and a status of Submitted, Passed, Accepted or Confirmed. A missing receipt alone never labels a project submitted. This tool cannot verify file contents, deadlines, eligibility, reachable links or acceptance by an organizer.</p>
+ <h3>4. Save a copy</h3>
+ <p>Save roster keeps the recognized columns for another review. Export review writes only names, recorded status and findings. Neither includes your local file contents. You must select your files again after a reload. Values beginning with formula characters are prefixed with an apostrophe in a CSV export.</p>
+ <button id="download" class="strong">Get CSV template</button>
+</dialog>
+<dialog id="editor" aria-labelledby="editor-title">
+ <form id="editForm">
+  <div class="line"><h2 id="editor-title">Edit project</h2><button type="button" data-close aria-label="Close">×</button></div>
+  <div id="fields"></div>
+  <p class="failure" role="alert" id="badEdit"></p>
+  <div class="line"><button type="button" data-close>Cancel</button><button class="strong" type="submit">Apply changes</button></div>
+ </form>
+</dialog>
+<dialog id="replace" aria-labelledby="replace-title">
+ <h2 id="replace-title">Replace this batch?</h2>
+ <p>Unsaved changes will be lost. Your original files will stay untouched.</p>
+ <div class="line"><button data-close>Cancel</button><button id="replaceOk" class="strong">Replace batch</button></div>
+</dialog>
+</body>
+</html>
