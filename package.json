@@ -1,0 +1,17 @@
+{
+  "name": "winter-shipcase",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Review a batch of hackathon entries locally. Spot a missing film, reused repository or unsupported submission claim before handing the list to your team.",
+  "homepage": "https://winterlabs.srv1165436.hstgr.cloud/shipcase/",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test projects/shipcase/audit.test.mjs",
+    "start": "python -m http.server 8090 --bind 127.0.0.1 --directory dist",
+    "e2e": "python test/flows.py shipcase"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
